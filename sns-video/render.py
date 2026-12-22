@@ -202,11 +202,18 @@ def background(scene: dict, base: Path) -> Image.Image:
     media = scene.get("media")
     if media and Path(base / media["file"]).suffix.lower() in IMAGE_EXT:
         src = Image.open(base / media["file"]).convert("RGB")
+        if media.get("crop"):  # 素材の一部だけを使う [x, y, 幅, 高さ](0〜1の割合)
+            cx, cy, cw, ch = media["crop"]
+            src = src.crop((int(cx * src.width), int(cy * src.height),
+                            int((cx + cw) * src.width), int((cy + ch) * src.height)))
         scale = max(W / src.width, H / src.height)
         src = src.resize((int(src.width * scale) + 1, int(src.height * scale) + 1), Image.LANCZOS)
         left, top = (src.width - W) // 2, (src.height - H) // 2
-        img = src.crop((left, top, left + W, top + H)).convert("RGBA")
-        img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 150)))
+        img = src.crop((left, top, left + W, top + H))
+        if media.get("blur"):
+            img = img.filter(ImageFilter.GaussianBlur(float(media["blur"])))
+        img = img.convert("RGBA")
+        img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(media.get("darken", 150)))))
         return img
     # 素材なし: 黒地に、ごく淡いシャンパンゴールドの光
     img = Image.new("RGBA", (W, H), BLACK + (255,))
@@ -233,8 +240,9 @@ def check(manifest: dict, base: Path) -> list[str]:
                 problems.append(f"場面{i}: 素材の公開許諾が未確認です({m['file']})")
             if not m.get("source"):
                 problems.append(f"場面{i}: 素材の出典(Driveのパスなど)が未記入です")
-    if not (15 <= total <= 30):
-        problems.append(f"長さが{total:.1f}秒です(15〜30秒にしてください)")
+    lo, hi = manifest.get("min_sec", 15), manifest.get("max_sec", 30)
+    if not (lo <= total <= hi):
+        problems.append(f"長さが{total:.1f}秒です({lo}〜{hi}秒にしてください)")
     if not manifest.get("line_confirmed") or not manifest.get("line_url"):
         problems.append("公式LINEのURLが未確認です")
     if not manifest.get("facts_confirmed"):
@@ -270,10 +278,12 @@ def render(manifest_path: Path, publish: bool, out: Path | None) -> Path:
         for i, s in enumerate(scenes):
             dur = float(s["duration"])
             overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            frame_decor(overlay, i, len(scenes), brand)
+            if s.get("decor", True):
+                frame_decor(overlay, i, len(scenes), brand)
             if s.get("style") == "cta" and manifest.get("line_confirmed") and manifest.get("line_url"):
                 s = {**s, "footer": manifest["line_url"]}
-            draw_block(overlay, s, int(s.get("center_y", H * 0.47)))
+            if any(s.get(k) for k in ("ja", "en", "es", "kicker", "footer")):
+                draw_block(overlay, s, int(s.get("center_y", H * 0.47)))
             if not publish and problems:
                 watermark(overlay, problems)
             ov = tmp / f"ov{i}.png"
