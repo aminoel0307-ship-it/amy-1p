@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 30分ごとに sync_drive.sh を実行する(ログインしている間)。
+     __HOME__ はインストール時に実際のホームフォルダに置き換える。 -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.aminoel.sns-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/AMINOEL-SNS/tools/sync_drive.sh</string>
+    <string>all</string>
+  </array>
+  <key>StartInterval</key><integer>1800</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>__HOME__/AMINOEL-SNS/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/AMINOEL-SNS/logs/launchd.err.log</string>
+</dict>
+</plist>

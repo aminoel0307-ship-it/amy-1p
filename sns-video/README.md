@@ -47,3 +47,38 @@ Driveの同じフォルダに置き、1素材1行で記入します。
 | 熊本 | 2026年12月31日 | 6名 |
 
 旧締切の「1月5日」は使わない。
+
+## Mac + パソコン版Google Drive での自動化
+
+パソコン版Google Driveのファイルは `~/Library/CloudStorage/` の中にあり、この場所はClaudeに直接共有できません。
+そこでMac上の `sync_drive.sh` が、元素材を作業フォルダへ**コピー**します。
+
+```
+Google Drive「AMINOEL SNS公開用素材」   ← 元素材(読むだけ。変更・削除しない)
+        │ sync_drive.sh pull(コピー)
+        ▼
+~/AMINOEL-SNS/
+  ├─ 01_元素材/   コピー(書き込み禁止にしてある)
+  ├─ 02_編集中/   確認用の動画など
+  ├─ 03_公開用/   OKが出た公開用の動画
+  ├─ projects/    台本(manifest.json)
+  ├─ tools/       render.py・sync_drive.sh
+  └─ logs/
+        │ sync_drive.sh push(確認用 *_preview は送らない)
+        ▼
+Google Drive「AMINOEL SNS編集済み動画」 ← 公開用だけを保存する別フォルダ
+```
+
+- `mac/sync_drive.sh`:取り込み(pull)と書き出し(push)。10MBを超える動画もそのまま扱える
+- `mac/com.aminoel.sns-sync.plist`:30分ごとに同期する設定(launchd)
+- 共有設定は変えない。Metricoolへの動画の受け渡しは、MetricoolにGoogle Driveを連携して行う
+
+## 4講座の自動化の段階
+
+1. 素材の取り込み(Mac同期)… 今回
+2. 講座ごとの台本テンプレート(天空睡眠®/ストレスリリーブ®/フェイシャル/BODY SCULPTING)
+3. 確認用の書き出し → 人の確認 → 公開用の書き出し
+4. Metricoolで既存の予約と重ならない日時を割り当て(TikTok 週4/リール 週3/Shorts 週3)
+5. 日時と本文の確認を受けてから予約
+
+予約は、どの段階になっても人の確認を受けてから行う。
