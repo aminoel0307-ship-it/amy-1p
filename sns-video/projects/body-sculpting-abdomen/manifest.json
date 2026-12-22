@@ -1,0 +1,54 @@
+{
+  "id": "body-sculpting-abdomen-01",
+  "title": "BODY SCULPTING MASSAGE 腹部・ウエスト編 #01",
+  "brand": "AMINOEL BEAUTY ACADEMY",
+  "platforms": ["tiktok", "instagram_reel", "youtube_short"],
+  "_note_facts": "開催日程は未確定のため、動画には日程を入れない。内容は公開済みの投稿(12/19 Threads Vol.09・12/28 Facebook予約)で使われた表現の範囲にとどめる。",
+  "facts_confirmed": true,
+  "_note_line": "スクール全般の公式LINE(lin.ee/FCeqwRp)が窓口で正しいか、確認が取れるまで未設定。",
+  "line_url": null,
+  "line_confirmed": false,
+  "scenes": [
+    {
+      "duration": 3.5,
+      "style": "hook",
+      "ja": "その腹部の手技、\n方向を説明できますか？",
+      "en": "Can you explain the direction of every stroke?",
+      "es": "¿Sabes explicar la dirección de cada maniobra?",
+      "media": null
+    },
+    {
+      "duration": 4,
+      "style": "body",
+      "ja": "手の密着\n圧の方向\n施術の組み立て",
+      "en": "Hand contact. Pressure direction. Treatment structure.",
+      "es": "Contacto de la mano. Dirección de la presión. Estructura del tratamiento.",
+      "media": null
+    },
+    {
+      "duration": 4,
+      "style": "body",
+      "ja": "身体の構造を理解して、\n腹部・ウエストから\n部位別に学ぶ",
+      "en": "Understand the body's structure, starting with the abdomen and waist.",
+      "es": "Comprende la estructura del cuerpo, empezando por el abdomen y la cintura.",
+      "media": null
+    },
+    {
+      "duration": 4.5,
+      "style": "title",
+      "kicker": "2027 NEW TECHNIQUE",
+      "ja": "BODY SCULPTING\nMASSAGE",
+      "en": "A new all-hands technique, taught by body area.",
+      "es": "Una nueva técnica manual, enseñada por zonas del cuerpo.",
+      "media": null
+    },
+    {
+      "duration": 4,
+      "style": "cta",
+      "ja": "受講のご相談は\n公式LINEへ",
+      "en": "Course inquiries: our official LINE",
+      "es": "Consultas sobre cursos: nuestro LINE oficial",
+      "media": null
+    }
+  ]
+}
